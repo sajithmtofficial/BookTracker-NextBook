@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-r from-purple-500 to-indigo-600 min-h-screen flex items-center justify-center">
+
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-96">
+
+        <h2 class="text-2xl font-bold mb-4 text-center">
+            Update "{{ book.title }}"
+        </h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <input type="number"
+                   name="current_page"
+                   value="{{ book.current_page }}"
+                   class="border p-2 rounded-lg w-full mb-4"
+                   required>
+
+            <button type="submit"
+                class="bg-indigo-600 text-white px-6 py-2 rounded-lg w-full hover:bg-indigo-700">
+                Update Page
+            </button>
+        </form>
+
+        <a href="{% url 'home' %}"
+           class="block text-center text-sm text-gray-500 mt-4">
+           ← Back
+        </a>
+
+    </div>
+
+</body>
+</html>
